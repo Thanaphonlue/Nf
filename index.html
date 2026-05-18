@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thanaphonluelok Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Spirax&display=swap');
+
+@font-face{
+    font-family:'Railey';
+    src:local('Railey');
+}
+
+:root{
+    --main:#786F50;
+    --light:#C39583;
+    --dark:#582419;
+    --soft:#967F59;
+    --deep:#441015;
+    --white:#f7f3ef;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:linear-gradient(to bottom,#441015,#582419,#786F50);
+    color:var(--white);
+    font-family:'Spirax', cursive;
+    overflow-x:hidden;
+}
+
+/* NAVIGATION */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(68,16,21,0.85);
+    backdrop-filter:blur(10px);
+    padding:18px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    z-index:999;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:10px 18px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.08);
+    transition:0.3s;
+    font-size:15px;
+}
+
+nav a:hover{
+    background:var(--light);
+    transform:translateY(-2px);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:60px;
+    padding:120px 10%;
+}
+
+.profile-frame{
+    position:relative;
+    width:320px;
+    height:420px;
+    background:linear-gradient(145deg,#C39583,#582419);
+    border-radius:30px;
+    padding:14px;
+    box-shadow:0 0 40px rgba(0,0,0,0.5);
+}
+
+.profile-frame::before,
+.profile-frame::after{
+    content:"🌹";
+    position:absolute;
+    font-size:38px;
+}
+
+.profile-frame::before{
+    top:-12px;
+    left:-12px;
+}
+
+.profile-frame::after{
+    bottom:-12px;
+    right:-12px;
+}
+
+.profile-frame img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    border-radius:22px;
+    border:4px solid rgba(255,255,255,0.2);
+}
+
+.hero-text{
+    max-width:600px;
+}
+
+.hero-text h1{
+    font-size:70px;
+    line-height:1.1;
+    font-family:'Railey', cursive;
+    color:#fff6ec;
+}
+
+.hero-text p{
+    margin-top:20px;
+    font-size:22px;
+    color:#f7d9c7;
+    line-height:1.8;
+}
+
+.tagline{
+    margin-top:10px;
+    color:#ffd8c4;
+    font-size:18px;
+    letter-spacing:1px;
+}
+
+/* SECTION */
+
+section{
+    padding:80px 10%;
+}
+
+.section-box{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    overflow:hidden;
+    margin-bottom:35px;
+    backdrop-filter:blur(8px);
+    box-shadow:0 0 30px rgba(0,0,0,0.25);
+}
+
+.section-box summary{
+    cursor:pointer;
+    padding:25px;
+    font-size:30px;
+    list-style:none;
+    transition:0.3s;
+    background:rgba(0,0,0,0.15);
+}
+
+.section-box summary:hover{
+    background:rgba(255,255,255,0.08);
+}
+
+.section-content{
+    padding:30px;
+    line-height:2;
+    font-size:19px;
+}
+
+/* PROJECTS */
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.project-card{
+    background:rgba(255,255,255,0.08);
+    border-radius:22px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.project-card:hover{
+    transform:translateY(-8px);
+}
+
+.project-card img{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+}
+
+.project-content{
+    padding:22px;
+}
+
+.project-content h3{
+    margin-bottom:12px;
+    color:#ffe2c8;
+}
+
+/* SKILLS */
+
+.skill{
+    margin-bottom:25px;
+}
+
+.skill-title{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-size:18px;
+}
+
+.bar{
+    width:100%;
+    height:18px;
+    background:rgba(255,255,255,0.12);
+    border-radius:30px;
+    overflow:hidden;
+}
+
+.fill{
+    height:100%;
+    border-radius:30px;
+    background:linear-gradient(to right,#C39583,#fff2e6);
+}
+
+/* CONTACT */
+
+.contact-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+.contact-card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:18px;
+    transition:0.3s;
+}
+
+.contact-card:hover{
+    transform:translateY(-5px);
+    background:rgba(255,255,255,0.12);
+}
+
+footer{
+    text-align:center;
+    padding:40px;
+    color:#e7d7c8;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+.hero-text h1{
+    font-size:48px;
+}
+
+.hero{
+    text-align:center;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="#hero">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="hero">
+
+<div class="profile-frame">
+    <img src="MEITU_20260511_111554416.jpg" alt="profile">
+</div>
+
+<div class="hero-text">
+    <h1>Thanaphonluelok</h1>
+    <div class="tagline">
+        Marketing student passionate about brand storytelling
+    </div>
+
+    <p>
+        นักทำฟาร์มมืออาชีพผู้หลงใหลในธรรมชาติ  
+        และความสงบของชีวิตกลางทุ่งหญ้า  
+        เชื่อว่าฟาร์มที่ดีไม่ใช่แค่สถานที่ทำงาน  
+        แต่คือบ้านที่เต็มไปด้วยความสุขและความอบอุ่น 🌿
+    </p>
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+<details class="section-box">
+<summary>🌿 About Me</summary>
+
+<div class="section-content">
+
+เด็กธรรมดาคนหนึ่งที่มีความฝันอยากใช้ชีวิตเงียบ ๆ กลางฟาร์มอบอุ่น
+ชอบธรรมชาติ เสียงฝน กลิ่นดินหลังฝนตก และบรรยากาศตอนพระอาทิตย์ขึ้น
+<br><br>
+
+ในโลกที่เต็มไปด้วยความวุ่นวาย
+ฉันเลือกจะสร้าง “ฟาร์มในฝัน” ของตัวเอง
+สถานที่ที่มีทั้งทุ่งหญ้า สัตว์เลี้ยง และบ้านไม้เล็ก ๆ ที่เต็มไปด้วยความสบายใจ
+<br><br>
+
+เชื่อว่าชีวิตที่ดี
+อาจไม่ใช่การวิ่งให้เร็วที่สุด
+แต่อาจเป็นการได้ใช้ชีวิตช้า ๆ กับสิ่งที่เรารักทุกวัน ☁️
+
+</div>
+</details>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+<details class="section-box" open>
+<summary>🌾 Projects</summary>
+
+<div class="section-content">
+
+<div class="projects">
+
+<div class="project-card">
+    <img src="1779128300666.png" alt="">
+    <div class="project-content">
+        <h3>Grand Valley Smart Farm 🌾</h3>
+        <p>
+        โครงการฟาร์มอัจฉริยะขนาดใหญ่กลางหุบเขา ที่รวมทั้งแปลงผัก โรงเรือนออร์แกนิก ระบบน้ำอัตโนมัติ และโซนเลี้ยงสัตว์ไว้ในพื้นที่เดียว เน้นการใช้เทคโนโลยีช่วยบริหารจัดการฟาร์มให้ทำงานได้ง่ายและมีประสิทธิภาพ
+        </p>
+    </div>
+</div>
+
+<div class="project-card">
+    <img src="1779128670583.png" alt="">
+    <div class="project-content">
+        <h3>Rabbit Kingdom Farm & Café 🐇</h3>
+        <p>
+        ฟาร์มกระต่ายขนาดใหญ่ที่รวมคาเฟ่ สวนดอกไม้ และพื้นที่พักผ่อนเอาไว้ด้วยกัน มีทั้งโซนให้อาหารสัตว์ มุมถ่ายรูป และร้านกาแฟสไตล์อบอุ่นสำหรับนักท่องเที่ยว
+        </p>
+    </div>
+</div>
+
+<div class="project-card">
+    <img src="1779128653319.png" alt="">
+    <div class="project-content">
+        <h3>Skyglass Greenhouse Empire ✨</h3>
+        <p>
+        โครงการโรงเรือนออร์แกนิกขนาดใหญ่ที่ออกแบบให้ทันสมัยและสามารถปลูกพืชได้ตลอดทั้งปี มีระบบควบคุมอุณหภูมิ แสง และน้ำอัตโนมัติ พร้อมพื้นที่วิจัยและพัฒนาพืชคุณภาพสูง
+        </p>
+    </div>
+</div>
+
+</div>
+
+</div>
+</details>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+<details class="section-box">
+<summary>✨ Skills</summary>
+
+<div class="section-content">
+
+<div class="skill">
+<div class="skill-title">
+<span>Spirit Farming</span>
+<span>Rank S</span>
+</div>
+<div class="bar"><div class="fill" style="width:95%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Animal Whisper</span>
+<span>Rank S+</span>
+</div>
+<div class="bar"><div class="fill" style="width:98%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Weather Blessing</span>
+<span>Rank A+</span>
+</div>
+<div class="bar"><div class="fill" style="width:88%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Golden Harvest</span>
+<span>Rank S</span>
+</div>
+<div class="bar"><div class="fill" style="width:93%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Potion Gardening</span>
+<span>Rank A+</span>
+</div>
+<div class="bar"><div class="fill" style="width:86%"></div></div>
+</div>
+
+<div class="skill">
+<div class="skill-title">
+<span>Cozy Farm Design</span>
+<span>Rank S+</span>
+</div>
+<div class="bar"><div class="fill" style="width:99%"></div></div>
+</div>
+
+</div>
+</details>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+<details class="section-box">
+<summary>🌹 Contact</summary>
+
+<div class="section-content">
+
+“หากวันไหนเหนื่อยล้าจากโลกที่วุ่นวาย  
+ฟาร์มเล็ก ๆ แห่งนี้ยินดีต้อนรับเสมอ” ☁️
+
+<div class="contact-list">
+
+<div class="contact-card">
+<h3>Email</h3>
+<p>sunrisefarm@warmfield.com</p>
+</div>
+
+<div class="contact-card">
+<h3>LinkedIn</h3>
+<p>linkedin.com/in/thanaphonfarm</p>
+</div>
+
+<div class="contact-card">
+<h3>Instagram</h3>
+<p>@warmfield.diary</p>
+</div>
+
+<div class="contact-card">
+<h3>Facebook</h3>
+<p>Warmfield Farm</p>
+</div>
+
+<div class="contact-card">
+<h3>Tiktok</h3>
+<p>@farm.of.sunrise</p>
+</div>
+
+</div>
+
+</div>
+</details>
+
+</section>
+
+<footer>
+    © 2026 Thanaphonluelok | Fantasy Farm Portfolio
+</footer>
+
+</body>
+</html>
